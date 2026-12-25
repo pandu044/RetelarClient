@@ -1,0 +1,20 @@
+
+{
+  "schemaVersion": 1,
+  "id": "retelar-client",
+  "version": "${version}",
+  "name": "RETELAR CLIENT",
+  "description": "RETELAR Client for Minecraft 1.21.11",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.retelar.client.RetelarClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
