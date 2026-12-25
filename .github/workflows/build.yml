@@ -3,9 +3,7 @@ name: RETELAR CLIENT BUILD
 
 on:
   push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java 21
@@ -24,28 +22,18 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          cache: gradle
 
-      - name: Grant Permission
-        run: chmod +x gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
 
       - name: Build RETELAR
-        run: ./gradlew --no-daemon clean build
+        run: gradle clean build --no-daemon
 
-      - name: Prepare JAR
-        shell: bash
-        run: |
-          mkdir -p dist
-          JAR=$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-dev.jar' ! -name '*-sources.jar' | head -n 1)
-          if [ -z "$JAR" ]; then
-            echo "Remapped JAR not found!"
-            exit 1
-          fi
-          cp "$JAR" dist/RETELAR-CLIENT-1.21.11.jar
-
-      - name: Upload RETELAR JAR
+      - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: RETELAR-CLIENT-1.21.11
-          path: dist/RETELAR-CLIENT-1.21.11.jar
+          path: build/libs/*.jar
           if-no-files-found: error
